@@ -1,0 +1,6 @@
+.vscode/
+.idea/
+
+secrets/
+.env
+TODO.md

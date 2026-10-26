@@ -1,0 +1,22 @@
+{{/*
+Channel: email (plain text)
+Event:   signup
+Payload: name (required), confirm_url (required),
+         email (optional, overrides the address from preferences),
+         expires_in (optional, e.g. "24 hours")
+*/}}
+{{- define "to" -}}
+{{ index . "email" }}
+{{- end }}
+{{- define "subject" -}}
+Confirm your registration
+{{- end }}
+Hi {{ .name }},
+
+Thanks for signing up. Please confirm your email address:
+
+{{ .confirm_url }}
+{{ with index . "expires_in" }}
+The link expires in {{ . }}.
+{{ end }}
+If you didn't sign up, you can ignore this email.

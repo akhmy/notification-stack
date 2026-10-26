@@ -1,0 +1,8 @@
+{{/*
+Channel: file
+Event:   signup
+Payload: name (required), confirm_url (required)
+*/}}
+Event:   signup
+User:    {{ .name }}
+Confirm: {{ .confirm_url }}

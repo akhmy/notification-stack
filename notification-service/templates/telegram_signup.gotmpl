@@ -1,0 +1,11 @@
+{{/*
+Channel: telegram (send with parse_mode=HTML)
+Event:   signup
+Payload: name (required), confirm_url (required)
+
+Telegram messages have no subject, so "subject" is not defined.
+Payload values are passed through `html` because the message is parsed as HTML.
+*/}}
+<b>Welcome, {{ html .name }}!</b>
+
+Please confirm your registration: <a href="{{ html .confirm_url }}">confirm</a>
