@@ -9,13 +9,13 @@ type Notification struct {
 }
 
 var (
-	ErrNoAddressee = errors.New("no addressee specified")
-	ErrNoBody      = errors.New("no body specified")
+	ErrEmptyAddressee = errors.New("no addressee specified")
+	ErrNoBody         = errors.New("no body specified")
 )
 
 func NewNotification(addressee, subject string, body []byte) (*Notification, error) {
 	if addressee == "" {
-		return nil, ErrNoAddressee
+		return nil, ErrEmptyAddressee
 	}
 
 	if len(body) == 0 {
